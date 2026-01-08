@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>ACADEX | Tezler</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/web/css/styles.css">
+
+  <style>
+    .thesis-card{
+      border-radius:18px;
+      transition:all .3s ease;
+      cursor:pointer;
+    }
+    .thesis-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 20px 40px rgba(0,0,0,.15);
+    }
+    .thesis-card h5{ color:#6f42c1; } /* mor ton */
+  </style>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="/">ACADEX</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="/projeler.html">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/yayinlar.html">Yayınlar</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/tezler.html">Tezler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/arastirmacilar.html">Araştırmacılar</a></li>
+
+        <li class="nav-item dropdown ms-lg-3" id="user-area" style="display:none;">
+          <a class="nav-link dropdown-toggle fw-bold" href="#" data-bs-toggle="dropdown">
+            <i class="fa fa-user-circle me-1"></i>
+            <span id="nav-username"></span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="/panel.html">Panel</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Çıkış Yap</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item ms-lg-3" id="login-area">
+          <a class="btn btn-light btn-sm fw-bold" href="#" data-bs-toggle="modal" data-bs-target="#authModal">
+            Giriş Yap
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= CONTENT ================= -->
+<main class="flex-grow-1">
+  <div class="container py-5">
+    <h2 class="fw-bold text-primary mb-4">
+      <i class="fa fa-graduation-cap me-2"></i>Tezler
+    </h2>
+
+    <div id="thesisRow" class="row g-4"></div>
+  </div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-primary text-white mt-auto pt-5 pb-3">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold">ACADEX</h5>
+        <p class="small">
+          Akademik Veri Yönetim Sistemi.<br>
+          Projeler, yayınlar, tezler ve araştırmacılar için merkezi platform.
+        </p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-bold">Hızlı Erişim</h6>
+        <ul class="list-unstyled small">
+          <li><a href="/projeler.html" class="text-white text-decoration-none">Projeler</a></li>
+          <li><a href="/yayinlar.html" class="text-white text-decoration-none">Yayınlar</a></li>
+          <li><a href="/tezler.html" class="text-white text-decoration-none">Tezler</a></li>
+          <li><a href="/arastirmacilar.html" class="text-white text-decoration-none">Araştırmacılar</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-bold">İletişim</h6>
+        <p class="small mb-1">Konya Teknik Üniversitesi</p>
+        <p class="small mb-1">info@acadex.edu.tr</p>
+        <p class="small">+90 312 000 00 00</p>
+      </div>
+    </div>
+    <hr class="border-light opacity-50 my-4">
+    <div class="text-center small">© 2025 ACADEX — Tüm hakları saklıdır.</div>
+  </div>
+</footer>
+
+<!-- ================= TEZ MODAL ================= -->
+<div class="modal fade" id="thesisModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold" id="modalTitle"></h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="text-muted mb-2">
+          <i class="fa fa-user me-1"></i>
+          <span id="modalAuthor"></span>
+          <span class="mx-2">•</span>
+          <i class="fa fa-calendar me-1"></i>
+          <span id="modalYear"></span>
+        </p>
+
+        <p class="lead" id="modalSummary"></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="/web/js/auth.js"></script>
+
+<script type="module">
+  import { apiGet } from "/web/js/api.js";
+
+  let cache = [];
+  const row = document.getElementById("thesisRow");
+  const modal = new bootstrap.Modal(document.getElementById("thesisModal"));
+
+  function pickAuthor(t){
+    return t.author_name || t.author || t.student_name || "—";
+  }
+  function pickYear(t){
+    return t.year || t.created_at || "—";
+  }
+
+  window.openThesis = function(i){
+    const t = cache[i];
+    document.getElementById("modalTitle").innerText = t.title || "Başlık yok";
+    document.getElementById("modalSummary").innerText = t.summary || "Açıklama yok.";
+    document.getElementById("modalAuthor").innerText = pickAuthor(t);
+    document.getElementById("modalYear").innerText = pickYear(t);
+    modal.show();
+  }
+
+  async function loadTheses(){
+    try{
+      const theses = await apiGet("/api/theses");
+      cache = theses || [];
+
+      if(!cache.length){
+        row.innerHTML = `
+          <div class="col-12">
+            <div class="card shadow-sm border-0 text-center py-5">
+              <i class="fa fa-graduation-cap fa-3x text-warning mb-3"></i>
+              <h5 class="fw-bold">Henüz tez eklenmedi</h5>
+              <p class="text-muted">Tezler eklendikçe burada listelenecek.</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      row.innerHTML = cache.map((t,i)=>`
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-lg border-0 thesis-card" onclick="openThesis(${i})">
+            <div class="card-body">
+              <span class="badge bg-warning text-dark mb-2">
+                <i class="fa fa-graduation-cap me-1"></i> Tez
+              </span>
+
+              <h5 class="fw-bold mt-2">${t.title || "Başlık yok"}</h5>
+
+              <p class="text-muted small mb-3">
+                ${(t.summary ? (t.summary.length > 90 ? t.summary.slice(0,90)+"..." : t.summary) : "Açıklama yok")}
+              </p>
+
+              <div class="d-flex justify-content-between small text-muted">
+                <span><i class="fa fa-user me-1"></i>${pickAuthor(t)}</span>
+                <span class="text-primary fw-bold">İncele <i class="fa fa-arrow-right ms-1"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+    }catch(err){
+      row.innerHTML = `
+        <div class="col-12">
+          <div class="alert alert-danger text-center">Tezler yüklenemedi.</div>
+        </div>`;
+      console.error(err);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", loadTheses);
+</script>
+
+</body>
+</html>

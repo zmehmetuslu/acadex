@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ACADEX | Panel</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="/web/css/styles.css"/>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<!-- ================= NAVBAR (INDEX İLE AYNI) ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="/">ACADEX</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="/projeler.html">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/yayinlar.html">Yayınlar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tezler.html">Tezler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/arastirmacilar.html">Araştırmacılar</a></li>
+
+        <!-- Kullanıcı -->
+        <li class="nav-item dropdown ms-lg-3" id="user-area" style="display:none;">
+          <a class="nav-link dropdown-toggle fw-bold" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fa fa-user-circle me-1"></i>
+            <span id="nav-username"></span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item active" href="/panel.html">Panel</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Çıkış Yap</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item ms-lg-3" id="login-area">
+          <a class="btn btn-light btn-sm fw-bold" href="#" data-bs-toggle="modal" data-bs-target="#authModal">
+            Giriş Yap
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= CONTENT ================= -->
+<main class="flex-grow-1">
+  <div class="container py-5">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div>
+        <h2 class="fw-bold text-primary mb-1">
+          <i class="fa fa-gauge-high me-2"></i>Panel
+        </h2>
+         
+      </div>
+
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-outline-primary" href="/projeler.html">
+          <i class="fa fa-diagram-project me-2"></i>Projeleri Gör
+        </a>
+        <a class="btn btn-outline-success" href="/yayinlar.html">
+          <i class="fa fa-book-open me-2"></i>Yayınları Gör
+        </a>
+        <a class="btn btn-outline-warning" href="/tezler.html">
+          <i class="fa fa-graduation-cap me-2"></i>Tezleri Gör
+        </a>
+      </div>
+    </div>
+
+    <!-- Uyarı -->
+    <div id="warn" class="alert alert-warning d-none"></div>
+
+    <!-- Üst kartlar (kısayol) -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:52px;height:52px;">
+              <i class="fa fa-diagram-project"></i>
+            </div>
+            <div>
+              <div class="fw-bold">Proje Yönetimi</div>
+               
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width:52px;height:52px;">
+              <i class="fa fa-book-open"></i>
+            </div>
+            <div>
+              <div class="fw-bold">Yayın Yönetimi</div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center" style="width:52px;height:52px;">
+              <i class="fa fa-graduation-cap"></i>
+            </div>
+            <div>
+              <div class="fw-bold">Tez Yönetimi</div>
+               
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formlar -->
+    <div class="row g-4">
+      <!-- Proje -->
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="badge bg-primary p-2"><i class="fa fa-diagram-project"></i></span>
+              <h5 class="fw-bold mb-0">Proje Ekle</h5>
+            </div>
+
+            <form id="projectForm">
+              <label class="form-label small fw-bold text-muted">PROJE BAŞLIĞI</label>
+              <input class="form-control mb-3" id="p_title" placeholder="Örn: Yapay Zeka ile Görüntü Analizi" required />
+
+              <label class="form-label small fw-bold text-muted">AÇIKLAMA</label>
+              <textarea class="form-control mb-3" id="p_summary" placeholder="Bu proje ne hakkında? Ne yaptık?" rows="5"></textarea>
+
+              <button class="btn btn-primary w-100 fw-bold">
+                <i class="fa fa-save me-2"></i>Kaydet
+              </button>
+            </form>
+
+           
+          </div>
+        </div>
+      </div>
+
+      <!-- Yayın -->
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="badge bg-success p-2"><i class="fa fa-book-open"></i></span>
+              <h5 class="fw-bold mb-0">Yayın Ekle</h5>
+            </div>
+
+            <form id="pubForm">
+              <label class="form-label small fw-bold text-muted">YAYIN BAŞLIĞI</label>
+              <input class="form-control mb-3" id="pub_title" placeholder="Örn: Sürdürülebilir Enerji Modelleri" required />
+
+              <div class="row g-2 mb-3">
+                <div class="col-5">
+                  <label class="form-label small fw-bold text-muted">YIL</label>
+                  <input class="form-control" id="pub_year" placeholder="2025" type="number" />
+                </div>
+                <div class="col-7">
+                  <label class="form-label small fw-bold text-muted">TÜR (opsiyonel)</label>
+                  <input class="form-control" id="pub_type" placeholder="Makale / Bildiri" />
+                </div>
+              </div>
+
+              <label class="form-label small fw-bold text-muted">ÖZET</label>
+              <textarea class="form-control mb-3" id="pub_summary" placeholder="Kısa özet" rows="4"></textarea>
+
+              <button class="btn btn-success w-100 fw-bold" type="submit">
+                <i class="fa fa-save me-2"></i>Kaydet
+              </button>
+            </form>
+
+             
+          </div>
+        </div>
+      </div>
+
+      <!-- Tez -->
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="badge bg-warning text-dark p-2"><i class="fa fa-graduation-cap"></i></span>
+              <h5 class="fw-bold mb-0">Tez Ekle</h5>
+            </div>
+
+            <form id="thesisForm">
+              <label class="form-label small fw-bold text-muted">TEZ BAŞLIĞI</label>
+              <input class="form-control mb-3" id="t_title" placeholder="Örn: Makine Öğrenmesi ile Tahmin" required />
+
+              <div class="row g-2 mb-3">
+                <div class="col-7">
+                  <label class="form-label small fw-bold text-muted">YAZAR (ÖĞRENCİ)</label>
+                  <input class="form-control" id="t_author" placeholder="Örn: Ali Yılmaz" />
+                </div>
+                <div class="col-5">
+                  <label class="form-label small fw-bold text-muted">YIL</label>
+                  <input class="form-control" id="t_year" placeholder="2025" type="number" />
+                </div>
+              </div>
+
+              <label class="form-label small fw-bold text-muted">ÖZET / AÇIKLAMA</label>
+              <textarea class="form-control mb-3" id="t_summary" placeholder="Kısa açıklama" rows="4"></textarea>
+
+              <button class="btn btn-warning w-100 fw-bold" type="submit">
+                <i class="fa fa-save me-2"></i>Kaydet
+              </button>
+            </form>
+
+           
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ================= FOOTER (INDEX İLE AYNI) ================= -->
+<footer class="bg-primary text-white mt-5 pt-5 pb-3">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold">ACADEX</h5>
+        <p class="small">
+          Akademik Veri Yönetim Sistemi.<br>
+          Projeler, yayınlar, tezler ve araştırmacılar için merkezi platform.
+        </p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-bold">Hızlı Erişim</h6>
+        <ul class="list-unstyled small">
+          <li><a href="/projeler.html" class="text-white text-decoration-none">Projeler</a></li>
+          <li><a href="/yayinlar.html" class="text-white text-decoration-none">Yayınlar</a></li>
+          <li><a href="/tezler.html" class="text-white text-decoration-none">Tezler</a></li>
+          <li><a href="/arastirmacilar.html" class="text-white text-decoration-none">Araştırmacılar</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-bold">İletişim</h6>
+        <p class="small mb-1">Konya Teknik Üniversitesi</p>
+        <p class="small mb-1">info@acadex.edu.tr</p>
+        <p class="small">+90 312 000 00 00</p>
+      </div>
+    </div>
+    <hr class="border-light opacity-50 my-4">
+    <div class="text-center small">© 2025 ACADEX — Tüm hakları saklıdır.</div>
+  </div>
+</footer>
+
+<!-- ================= AUTH MODAL (TÜM SAYFALARLA AYNI) ================= -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold" id="modalBaslik">Giriş Yap</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <ul class="nav nav-pills mb-3 nav-justified" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-login" type="button">
+              Giriş Yap
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-register" type="button">
+              Kayıt Ol
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tab-login">
+            <form onsubmit="girisYap(event)">
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">E-POSTA</label>
+                <input type="email" id="login_email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">ŞİFRE</label>
+                <input type="password" id="login_password" class="form-control" required>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 fw-bold">Giriş Yap</button>
+            </form>
+          </div>
+
+          <div class="tab-pane fade" id="tab-register">
+            <form onsubmit="kayitOl(event)">
+              <input type="hidden" id="gizli_rol_kutusu" value="student">
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">AD SOYAD</label>
+                <input type="text" id="reg_name" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">E-POSTA</label>
+                <input type="email" id="reg_email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">ŞİFRE BELİRLE</label>
+                <input type="password" id="reg_password" class="form-control" required>
+              </div>
+
+              <div class="d-flex gap-2 mb-3">
+                <button type="button" class="btn btn-outline-success w-100" onclick="rolAyarla('student')">Öğrenci</button>
+                <button type="button" class="btn btn-outline-primary w-100" onclick="rolAyarla('researcher')">Araştırmacı</button>
+              </div>
+
+              <button type="submit" class="btn btn-success w-100 fw-bold">Kayıt Ol</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="/web/js/auth.js"></script>
+<script type="module" src="/web/js/panel.js"></script>
+
+</body>
+</html>

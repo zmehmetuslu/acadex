@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>ACADEX</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/web/css/styles.css">
+</head>
+<body class="bg-light">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="/">ACADEX</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="/projeler.html">Projeler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/yayinlar.html">Yayınlar</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tezler.html">Tezler</a></li>
+        <li class="nav-item"><a class="nav-link" href="/arastirmacilar.html">Araştırmacılar</a></li>
+
+        <!-- Kullanıcı -->
+        <li class="nav-item dropdown ms-lg-3" id="user-area" style="display:none;">
+          <a class="nav-link dropdown-toggle fw-bold" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fa fa-user-circle me-1"></i>
+            <span id="nav-username"></span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="/panel.html">Panel</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Çıkış Yap</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item ms-lg-3" id="login-area">
+          <a class="btn btn-light btn-sm fw-bold" href="#" data-bs-toggle="modal" data-bs-target="#authModal">
+            Giriş Yap
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO / VİTRİN ================= -->
+<section class="bg-white py-5 shadow-sm">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="fw-bold text-primary mb-3">Akademik Bilginin Merkezi</h1>
+        <p class="lead text-muted">
+          ACADEX; projeleri, yayınları, tezleri ve araştırmacıları tek bir çatı altında toplar.
+        </p>
+        <div class="d-flex gap-3 mt-4 flex-wrap">
+          <span class="badge bg-primary p-3 fs-6"><i class="fa fa-diagram-project me-2"></i>Projeler</span>
+          <span class="badge bg-success p-3 fs-6"><i class="fa fa-book-open me-2"></i>Yayınlar</span>
+          <span class="badge bg-warning text-dark p-3 fs-6"><i class="fa fa-graduation-cap me-2"></i>Tezler</span>
+        </div>
+      </div>
+
+      <div class="col-lg-6 text-center mt-4 mt-lg-0">
+        <!-- Kadın/erkek silüeti -->
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" style="max-height:280px" class="me-3" alt="Araştırmacı">
+        <img src="https://cdn-icons-png.flaticon.com/512/2922/2922561.png" style="max-height:280px" alt="Araştırmacı">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BÜYÜK KARTLAR ================= -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <a href="/projeler.html" class="text-decoration-none">
+          <div class="card h-100 shadow-lg border-0 text-center p-4">
+            <i class="fa fa-diagram-project fa-4x text-primary my-3"></i>
+            <h4 class="fw-bold text-dark">Projeler</h4>
+            <p class="text-muted">Araştırma ve uygulama projeleri</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/yayinlar.html" class="text-decoration-none">
+          <div class="card h-100 shadow-lg border-0 text-center p-4">
+            <i class="fa fa-book-open fa-4x text-success my-3"></i>
+            <h4 class="fw-bold text-dark">Yayınlar</h4>
+            <p class="text-muted">Makale ve bildiriler</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/tezler.html" class="text-decoration-none">
+          <div class="card h-100 shadow-lg border-0 text-center p-4">
+            <i class="fa fa-graduation-cap fa-4x text-warning my-3"></i>
+            <h4 class="fw-bold text-dark">Tezler</h4>
+            <p class="text-muted">Lisansüstü çalışmalar</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <a href="/arastirmacilar.html" class="text-decoration-none">
+          <div class="card h-100 shadow-lg border-0 text-center p-4">
+            <i class="fa fa-user-tie fa-4x text-dark my-3"></i>
+            <h4 class="fw-bold text-dark">Araştırmacılar</h4>
+            <p class="text-muted">Akademisyen profilleri</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SON EKLENENLER (DİNAMİK) ================= -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+      <h3 class="fw-bold text-primary m-0">Son Eklenenler</h3>
+      
+    </div>
+
+    <div class="row g-3" id="latestRow">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-muted">Yükleniyor...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-primary text-white mt-5 pt-5 pb-3">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold">ACADEX</h5>
+        <p class="small">
+          Akademik Veri Yönetim Sistemi.<br>
+          Projeler, yayınlar, tezler ve araştırmacılar için merkezi platform.
+        </p>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-bold">Hızlı Erişim</h6>
+        <ul class="list-unstyled small">
+          <li><a href="/projeler.html" class="text-white text-decoration-none">Projeler</a></li>
+          <li><a href="/yayinlar.html" class="text-white text-decoration-none">Yayınlar</a></li>
+          <li><a href="/tezler.html" class="text-white text-decoration-none">Tezler</a></li>
+          <li><a href="/arastirmacilar.html" class="text-white text-decoration-none">Araştırmacılar</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="fw-bold">İletişim</h6>
+        <p class="small mb-1">Konya Teknik Üniversitesi</p>
+        <p class="small mb-1">info@acadex.edu.tr</p>
+        <p class="small">+90 312 000 00 00</p>
+      </div>
+    </div>
+    <hr class="border-light opacity-50 my-4">
+    <div class="text-center small">© 2025 ACADEX — Tüm hakları saklıdır.</div>
+  </div>
+</footer>
+
+<!-- ================= AUTH MODAL ================= -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold" id="modalBaslik">Giriş Yap</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <ul class="nav nav-pills mb-3 nav-justified" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-login" type="button">Giriş Yap</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-register" type="button">Kayıt Ol</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tab-login">
+            <form onsubmit="girisYap(event)">
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">E-POSTA</label>
+                <input type="email" id="login_email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">ŞİFRE</label>
+                <input type="password" id="login_password" class="form-control" required>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 fw-bold">Giriş Yap</button>
+            </form>
+          </div>
+
+          <div class="tab-pane fade" id="tab-register">
+            <form onsubmit="kayitOl(event)">
+              <input type="hidden" id="gizli_rol_kutusu" value="student">
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">AD SOYAD</label>
+                <input type="text" id="reg_name" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">E-POSTA</label>
+                <input type="email" id="reg_email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-bold text-muted">ŞİFRE BELİRLE</label>
+                <input type="password" id="reg_password" class="form-control" required>
+              </div>
+
+              <div class="d-flex gap-2 mb-3">
+                <button type="button" class="btn btn-outline-success w-100" onclick="rolAyarla('student')">Öğrenci</button>
+                <button type="button" class="btn btn-outline-primary w-100" onclick="rolAyarla('researcher')">Araştırmacı</button>
+              </div>
+
+              <button type="submit" class="btn btn-success w-100 fw-bold">Kayıt Ol</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="/web/js/auth.js"></script>
+
+<!-- ================= SON EKLENENLER JS ================= -->
+<script type="module">
+  import { apiGet } from "/web/js/api.js";
+
+  const latestRow = document.getElementById("latestRow");
+
+  function badge(type){
+    if(type === "project") return `<span class="badge bg-primary mb-2">Proje</span>`;
+    if(type === "publication") return `<span class="badge bg-success mb-2">Yayın</span>`;
+    if(type === "thesis") return `<span class="badge bg-warning text-dark mb-2">Tez</span>`;
+    return `<span class="badge bg-secondary mb-2">İçerik</span>`;
+  }
+
+  function safe(v){ return (v ?? "").toString(); }
+
+  function makeCard(item){
+    const title = safe(item.title) || "Başlık yok";
+    const subtitle = safe(item.subtitle) || "";
+    const href = item.href || "#";
+
+    return `
+      <div class="col-md-4">
+        <a href="${href}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              ${badge(item.type)}
+              <h6 class="fw-bold text-dark">${title}</h6>
+              <p class="text-muted small mb-0">${subtitle}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    `;
+  }
+
+  async function loadLatest(){
+    try{
+      const [projects, pubs, theses] = await Promise.all([
+        apiGet("/api/projects"),
+        apiGet("/api/publications"),   // <-- SENDE FARKLIYSA BURAYI DEĞİŞTİR
+        apiGet("/api/theses")
+      ]);
+
+      const p1 = (projects || []).slice(0, 1).map(p => ({
+        type: "project",
+        title: p.title,
+        subtitle: p.owner_name ? `👤 ${p.owner_name}` : "—",
+        href: "/projeler.html"
+      }));
+
+      const y1 = (pubs || []).slice(0, 1).map(y => ({
+        type: "publication",
+        title: y.title,
+        subtitle: y.year ? `📅 ${y.year}` : (y.owner_name ? `👤 ${y.owner_name}` : "—"),
+        href: "/yayinlar.html"
+      }));
+
+      const t1 = (theses || []).slice(0, 1).map(t => ({
+        type: "thesis",
+        title: t.title,
+        subtitle: t.author_name ? `🎓 ${t.author_name}` : (t.year ? `📅 ${t.year}` : "—"),
+        href: "/tezler.html"
+      }));
+
+      const all = [...p1, ...y1, ...t1];
+
+      if(!all.length){
+        latestRow.innerHTML = `
+          <div class="col-12">
+            <div class="card shadow-sm border-0 text-center py-5">
+              <i class="fa fa-clock fa-3x text-muted mb-3"></i>
+              <h5 class="fw-bold">Henüz içerik eklenmedi</h5>
+              <p class="text-muted mb-0">Proje / yayın / tez ekledikçe burada görünecek.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      latestRow.innerHTML = all.map(makeCard).join("");
+
+    }catch(err){
+      console.error(err);
+      latestRow.innerHTML = `
+        <div class="col-12">
+          <div class="alert alert-danger text-center mb-0">
+            Son eklenenler yüklenemedi. API endpointlerini kontrol et.
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", loadLatest);
+</script>
+
+</body>
+</html>
